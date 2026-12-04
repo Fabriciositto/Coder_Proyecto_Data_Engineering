@@ -1,11 +1,15 @@
 ### Iniciar el programa
 
-Se creó un correo gmail con fines de notificación de este proyecto
+Creá un archivo `.env` con tus propios datos (no se sube al repositorio):
+
 ```bash
-echo -e "AIRFLOW_UID=$(id -u)" >> ./.env
-echo -e "AIRFLOW__SMTP__SMTP_PASSWORD='kovilszuenesmrre" >> ./.env
-echo -e "AIRFLOW__SMTP__SMTP_USER='etl.alerts.coder@gmail.com" >> ./.env
+echo "AIRFLOW_UID=$(id -u)" >> .env
+echo "AIRFLOW__SMTP__SMTP_USER=tu_correo@example.com" >> .env
+echo "AIRFLOW__SMTP__SMTP_PASSWORD=tu_contraseña_de_aplicacion" >> .env
 ```
+
+El archivo `.env` también necesita `REDSHIFT_USERNAME`, `REDSHIFT_PASSWORD`,
+`REDSHIFT_HOST`, `REDSHIFT_PORT` y `REDSHIFT_DBNAME`.
 
 ```bash
 docker compose up
